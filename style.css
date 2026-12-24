@@ -119,3 +119,10 @@
   .bg-list button[aria-pressed="true"]{background:#17283a;color:#fff}
   .bg-list button{display:flex;align-items:center;gap:8px;text-align:left}
   .bg-list svg{width:40px;height:28px;flex:none;border-radius:6px}
+
+  /* 背景飄進框框：想更透就把 55% 調小，想更清楚就調大 */
+  .hero,.card{background:color-mix(in srgb,var(--card) 55%,transparent)}
+  .hero-art{background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 6%,transparent),color-mix(in srgb,var(--accent) 22%,transparent))}
+  /* 選單與影片框不透出背景 */
+  aside,.topbar{background:var(--card)}
+  .video-box{background:#000}
