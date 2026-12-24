@@ -198,9 +198,17 @@ $('send').onclick = async () => {
 
 /* 背景：星空 / 泡泡 / 落葉 / 海浪，顏色都跟著配色變 */
 let bgMode = +(store.get('bg') ?? 0) % 4 || 0;
+const BG_ICONS = [
+  '<rect width="40" height="28" rx="6" fill="#14121f"/><circle cx="12" cy="17" r="8" fill="#b9a8ff" opacity=".22"/><path fill="#d9d0ff" d="M12 9Q12 17 20 17Q12 17 12 25Q12 17 4 17Q12 17 12 9z"/><path fill="#d9d0ff" d="M30 4Q30 8 34 8Q30 8 30 12Q30 8 26 8Q30 8 30 4z"/><g fill="#cfd8ff"><circle cx="28" cy="21" r="1.3"/><circle cx="19" cy="5" r="1"/><circle cx="35" cy="16" r=".8"/><circle cx="5" cy="6" r=".8"/></g>',
+  '<rect width="40" height="28" rx="6" fill="#4aa8d8"/><circle cx="13" cy="16" r="8" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="1"/><circle cx="10.2" cy="13.2" r="1.6" fill="#fff"/><circle cx="29" cy="9" r="5.5" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="1"/><circle cx="27.1" cy="7.1" r="1.1" fill="#fff"/><circle cx="31" cy="22" r="3" fill="#fff" fill-opacity=".25" stroke="#fff" stroke-width="1"/><circle cx="29.9" cy="20.9" r="0.6" fill="#fff"/>',
+  '<rect width="40" height="28" rx="6" fill="#e9f3e2"/><g transform="translate(13 11) rotate(35) scale(1)"><path fill="#4f9d57" d="M-8 0Q0-7 8 0Q0 7-8 0z"/><path stroke="#fff" stroke-opacity=".7" d="M-11 0H5"/></g><g transform="translate(28 18) rotate(-30) scale(0.9)"><path fill="#8ab545" d="M-8 0Q0-7 8 0Q0 7-8 0z"/><path stroke="#fff" stroke-opacity=".7" d="M-11 0H5"/></g><g transform="translate(32 6) rotate(70) scale(0.55)"><path fill="#d9982f" d="M-8 0Q0-7 8 0Q0 7-8 0z"/><path stroke="#fff" stroke-opacity=".7" d="M-11 0H5"/></g>',
+  '<rect width="40" height="28" rx="6" fill="#dff0fa"/><path fill="#9ccbea" d="M0 14q5-5 10 0t10 0t10 0t10 0V28H0z"/><path fill="#3f8fc9" d="M0 20q5-5 10 0t10 0t10 0t10 0V28H0z"/>',
+];
 function renderBg(){
   $('bgList').replaceChildren(...t('bgs').map((label,i) => {
-    const b = document.createElement('button'); b.textContent = ['✨','🫧','🍃','🌊'][i] + ' ' + label;
+    const b = document.createElement('button'), name = document.createElement('span');
+    b.innerHTML = `<svg viewBox="0 0 40 28" aria-hidden="true">${BG_ICONS[i]}</svg>`;
+    name.textContent = label; b.append(name);
     b.setAttribute('aria-pressed', i === bgMode);
     b.onclick = () => { bgMode = i; store.set('bg', i); renderBg(); };
     return b;

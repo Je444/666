@@ -117,3 +117,5 @@
   .bg-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .bg-list button{padding:7px;border-radius:10px;border:1px solid var(--line);background:#fff}
   .bg-list button[aria-pressed="true"]{background:#17283a;color:#fff}
+  .bg-list button{display:flex;align-items:center;gap:8px;text-align:left}
+  .bg-list svg{width:40px;height:28px;flex:none;border-radius:6px}
