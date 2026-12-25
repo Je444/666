@@ -126,3 +126,12 @@
   /* 選單與影片框不透出背景 */
   aside,.topbar{background:var(--card)}
   .video-box{background:#000}
+
+  /* 主圖：紙張底色跟著配色變（深淺在 script.js 的 --tint 調整，89 越小越濃） */
+  .hero{grid-template-columns:1fr 1fr}
+  .hero-art{background:var(--tint,#fff);isolation:isolate}
+  .hero-art img{display:block;width:100%;height:auto;object-fit:contain;mix-blend-mode:multiply}
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr}
+    .hero-art{height:auto}
+  }

@@ -59,6 +59,7 @@ function paint(){
   const set = (k,v) => root.style.setProperty(k,v);
   const hsl = (a,b,c) => `hsl(${a} ${b}% ${c}%)`;
   set('--bg', hsl(h,bgS,bgL));
+  set('--tint', hsl(h,s,89));            // 主圖紙張的淡色底
   set('--page-text', darkBg ? '#fff' : '#000');
   set('--card', hsl(h,cS,cL));
   set('--panel', `hsl(${h} ${cS}% ${cL}% / .92)`);
