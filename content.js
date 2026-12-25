@@ -5,7 +5,7 @@ const VIDEOS = [
   { url: "", title: "教學 1" },
   // { url: "https://youtu.be/xxxxxxxxxxx", title: "教學 2" },
 ];
-const HERO_IMAGE = "images/hero.jpg";          // 例如 "images/hero.jpg"，空白就顯示插圖
+const HERO_IMAGE = "hero.png";
 const DEFAULT_THEME = "ocean";  // forest / ocean / coral / lavender / gray / night
 const firebaseConfig = {
   apiKey: "AIzaSyAJnq1ohEMahG99wIYTH5Pl2H1IGAsTmt4",
